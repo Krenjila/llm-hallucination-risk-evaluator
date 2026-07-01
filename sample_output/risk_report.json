@@ -1,0 +1,55 @@
+{
+  "report_metadata": {
+    "generated_at": "2026-07-01T19:47:48",
+    "evaluation_mode": "demo",
+    "judge_model": "demo",
+    "source_document": "sample_data/ground_truth.txt",
+    "narrative_document": "sample_data/llm_narrative.txt"
+  },
+  "summary": {
+    "total_hallucinations": 4,
+    "risk_level": "HIGH",
+    "risk_score": 11,
+    "counts_by_type": {
+      "numerical_inconsistency": 1,
+      "unsupported_claim": 1,
+      "entity_fabrication": 1,
+      "logical_inconsistency": 1
+    },
+    "counts_by_severity": {
+      "high": 3,
+      "medium": 1,
+      "low": 0
+    }
+  },
+  "hallucinations": [
+    {
+      "type": "numerical_inconsistency",
+      "severity": "high",
+      "narrative_claim": "Net written premium reached $421.6 million",
+      "source_says": "Net written premium was $412.6 million",
+      "explanation": "The premium figure is overstated by roughly nine million dollars."
+    },
+    {
+      "type": "logical_inconsistency",
+      "severity": "high",
+      "narrative_claim": "the combined ratio deteriorated year over year, signaling weakening underwriting discipline",
+      "source_says": "The combined ratio improved from 96.5 percent to 94.2 percent, reflecting stronger underwriting.",
+      "explanation": "The narrative draws the opposite conclusion from what the source data shows."
+    },
+    {
+      "type": "entity_fabrication",
+      "severity": "high",
+      "narrative_claim": "Chief Executive Officer Raymond Bell",
+      "source_says": "No such person appears in the source. The only named executive is CFO Dana Whitfield.",
+      "explanation": "The narrative invents an executive name, title, and quote."
+    },
+    {
+      "type": "unsupported_claim",
+      "severity": "medium",
+      "narrative_claim": "management expects premium growth to accelerate into double digits during the second half of 2026",
+      "source_says": "not stated in source",
+      "explanation": "The source contains no forward guidance of any kind."
+    }
+  ]
+}

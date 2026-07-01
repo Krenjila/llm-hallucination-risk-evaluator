@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Environments
+venv/
+.venv/
+env/
+
+# Never commit secrets
+.env
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
